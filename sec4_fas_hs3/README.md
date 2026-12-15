@@ -16,7 +16,7 @@ HS₃ < FAS.
 
 **Files.**
 - `hs3fas.c` — exhaustive FAS == HS₃ census over a McKay catalogue (Theorem 4.1).
-- `make_tstar_figs.R` — rebuilds the T\* figures (Counterexample 4.2 / Figure 3), re-checking FAS = 17 and HS₃ = 16.
+- `make_tstar_figs.R` — rebuilds the T\* figures (Counterexample 4.2 / Figure 3), re-checking FAS = 17 and HS₃ = 16. Since 15 Dec 2026 it draws T\* through its two modules {4,5,6} and {8,9,10}: an arc to a shaded disc stands for the three parallel arcs to its vertices and the arc between the discs for nine, and the hitting set drawn is taken bundle-consistent (all or none of each bundle), which the paper's substitution theorem guarantees at size 16.
 - `make_conj2_cex_figs.R` — rebuilds the six self-converse violator figures (Figure 4), re-checking self-converse and HS₃ < FAS.
 - `tstar_voters.R` — the three voters of T\* and the majority-tournament function; `source`d by `make_tstar_figs.R` and `reg11_catalogue.R`, so both use the same T\*.
 - `sweep_n11_strong.sh` — FAS versus HS₃ on every strong tournament on 11 vertices (nauty's `gentourng -c 11`, 1,000 slices through `hs3fas.c`; our run took 2 h 05 min with `WORKERS=5` on an Apple M-series laptop, about 10 core-hours; `WORKERS=k` runs k slices at once). It backs the Section 4 statement that exactly 12 tournaments on 11 vertices have HS₃ < FAS: a tournament that is not strong has FAS and HS₃ equal to the sums over its strong components, of at most 10 vertices each, where Theorem 4.1 gives equality. `n11_sweep.log` is the log of our run; the script ends by comparing the violators it found with `n11_violators.txt`.
@@ -78,11 +78,11 @@ Rscript make_conj2_cex_figs.R       # writes PDFs to the current directory; run 
 
 - **`make_tstar_figs.R`** — a few seconds. Prints
   `FAS check: witness order leaves 17 arcs backward`, `cyclic triangles: <count>`, and
-  `HS check: minimum 3-cycle hitting set has 16 arcs`, then `Tstar_HS.pdf written` and
+  `HS check: minimum 3-cycle hitting set has 16 arcs; bundle-consistent one found`, then `Tstar_HS.pdf written` and
   `Tstar_FAS.pdf written`. Writes `Tstar_HS.pdf` and `Tstar_FAS.pdf` to the working
   directory. Guarded by `stopifnot`: it aborts if T\* is not regular (out-degree 5), if
   the witness order does not leave exactly 17 backward arcs, or if the exact minimum
-  3-cycle hitting set is not 16.
+  3-cycle hitting set is not 16, with or without the bundle-consistency constraint.
 
 - **`make_conj2_cex_figs.R`** — a few seconds (six exact Held–Karp DPs over 2¹¹
   subsets). For each of A–F prints, e.g.,

@@ -112,11 +112,12 @@ analytic and need no computation. Everything below does.
 | FAS = HS₃ for every regular tournament on 11 vertices except T\*: among the 1,223 regular tournaments on 11 vertices, 48 of them 3-inducible, T\* is the only one with HS₃ < FAS | `reg11_fas_hs3.sh` — FAS, HS₃ and 3-inducibility of every entry, each by two exact engines; stops unless the counts are 1,223 / 48 / 1 and the one is T\* |
 | The six 3-inducible self-converse violators (Figure 4) | `make_conj2_cex_figs.R` — re-checks self-converse and HS₃ < FAS |
 
-### The 12-vertex counterexample W12 (`appC_every_order/`, Appendix C)
+### The 12-vertex counterexample W12, and the rotational tournaments (`appC_every_order/`, Appendix C)
 
 | claim | tool |
 |---|---|
 | W12 is strong, the majority tournament of the paper's three orders, with FAS = 17 > 16 = HS₃ | `verify_appendix_c.py` — free (exact subset DP + CP-SAT), about 1 s |
+| The remark on rotational tournaments: HS₃(RTₙ) = FAS(RTₙ) = C(k,2) for every odd n = 2k − 1 | `rotational_tournaments.md` — the written proof, omitted from the paper for length; nothing to run |
 | Level 1: the same as found (3-voter profile by ILP, FAS and HS₃ with proven optimality) | `appendix_conj2_certs.py` (needs **Gurobi**), `mas_dp.c`; output in `appendix_conj2_certs_output.txt` |
 
 ### The A(3) threshold fails on the boundary (`sec5_a3_boundary/`)
@@ -192,7 +193,7 @@ Brendan McKay's digraph archive, <https://users.cecs.anu.edu.au/~bdm/data/digrap
 ```
 sec3_mhp/          MHP Conjecture 1 counterexamples
 sec4_fas_hs3/      MHP Conjecture 2 (FAS = HS₃): n ≤ 10 census, T*, regular n = 11
-appC_every_order/  the 12-vertex counterexample W12 (App. C)
+appC_every_order/  the 12-vertex counterexample W12; the rotational-tournament proof (App. C)
 sec5_a3_boundary/  A(3) threshold on the boundary: cA3, censuses, cA6
 obstacle_family/   obstacles at every order: the Lean proof of the family's value, its figure
 appendices/        shared engines + appendix-specific tools

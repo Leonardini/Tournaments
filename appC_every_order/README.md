@@ -1,8 +1,9 @@
-# Appendix C — the 12-vertex counterexample W12 (`appC_every_order/`)
+# Appendix C — the 12-vertex counterexample W12, and the rotational tournaments (`appC_every_order/`)
 
 **What it does.** Appendix C shows that Conjecture 2 of Milosz–Hamel–Pierrot (FAS = HS₃ on 3-inducible
-tournaments) fails at every order n ≥ 11. The orders n ≥ 13 and the rotational tournaments are settled by proof;
-the one computed ingredient is the 12-vertex tournament W12 (T\* with the arc 7 → 1 reversed, plus a vertex 12
+tournaments) fails at every order n ≥ 11. The orders n ≥ 13 are settled by proof in the paper, and the rotational tournaments by
+`rotational_tournaments.md` here: the written proof that HS₃(RTₙ) = FAS(RTₙ) = C(k,2) for every odd
+n = 2k − 1, which the paper states as a remark and omits for length (nothing to run). The one computed ingredient is the 12-vertex tournament W12 (T\* with the arc 7 → 1 reversed, plus a vertex 12
 beaten only by 7), whose values this folder computes.
 
 **Level 0 — check the result (free tools, about 1 s).**
