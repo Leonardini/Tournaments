@@ -118,16 +118,15 @@ in converse pairs.
 
 # Facts moved here from the paper (Appendix D, 16 Dec 2026)
 
-The paper states each of these in one line; the detail is kept here. Formulation numbers refer to the
-paper's Appendix A.
+The paper states each of these in one line; the detail is kept here.
 
 ## The complete catalogue of minimal certificates
 
 Optimal duals of the inducibility LP are far from unique, so for each of the 1,054 non-3-inducible
 9-tournaments not containing G8 we enumerated all inclusion-minimal supports of optimal duals, by exact
-vertex enumeration of the optimal-dual face (A.8). There are 1,748 minimal supports, each carrying a
+vertex enumeration of the optimal-dual face (the support enumeration of the paper's Appendix A). There are 1,748 minimal supports, each carrying a
 unique optimal dual, with 23 to 28 arcs, in exactly 40 isomorphism classes with predictabilities from
-15/23 to 37/56; 36% of these tournaments carry more than one. A minimum set cover (A.4) of all 17,674
+15/23 to 37/56; 36% of these tournaments carry more than one. A minimum set cover (the set-cover ILP of the paper's Appendix A) of all 17,674
 non-3-inducible 9-tournaments by these 40 classes and G8 needs 26 of them, G8 included, and is unique up
 to three choices between converses. The 16,620 tournaments that contain G8 add 18 classes, all from the
 357 of them whose α* lies below 13/20; the smallest value, 64/99 (that of the 9-vertex tournament of
@@ -148,7 +147,7 @@ of the 1,054 tournaments have each value.
 The 254 tournaments at n = 9 that are 3-inducible but not with all margins exactly 1, the witnesses to
 I_{3,1} ⊊ I_{3,3}, are exactly those whose value drops below 2/3 when the inducibility LP requires every
 arc to be covered exactly α. The dual of this exact-coverage LP is free-signed; the minimal supports of
-its optimal duals (A.8) fall into 51 classes, and a minimum set cover of the 254 needs 25 of them (A.4).
+its optimal duals (the same enumeration) fall into 51 classes, and a minimum set cover of the 254 needs 25 of them.
 
 ## The solver
 

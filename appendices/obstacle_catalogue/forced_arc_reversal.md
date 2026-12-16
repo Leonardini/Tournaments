@@ -34,8 +34,9 @@ is 3-inducible but not with all margins exactly 1 (such $T$ exist only at $n = 9
 is empty for $n \le 8$, verified exhaustively). Then reversing any forced arc yields a non-3-inducible
 tournament.* All 244 instances: 240 tournaments carry exactly one forced arc and 2 carry a forced pair,
 contributing $2 \times 2 = 4$. Forcing is necessary: among the 102 arcs that are unanimous in some
-inducing profile and at margin 1 in another, 48 reversals remain 3-inducible. The test is formulation
-A.1 of the paper with the margin of one arc pinned to 3 (or to 1 for avoidability), decided by CP-SAT;
+inducing profile and at margin 1 in another, 48 reversals remain 3-inducible. The test is the
+inducibility ILP of the paper's Appendix A with the margin of one arc pinned to 3 (or to 1 for
+avoidability), decided by CP-SAT;
 `../reversal_check.c` is the solver-free check.
 
 **Counterexample (forced-arc reversal fails at $n = 10$).** Exactly 4 tournaments on 10 vertices are
