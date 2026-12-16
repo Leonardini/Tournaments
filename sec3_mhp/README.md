@@ -40,3 +40,13 @@ Rscript make_family_and_mhp_figs.R
   guarded by `stopifnot` before plotting (the majority tournament must match the paper's, and the
   brute-force optimum must have the expected value, count of tied optimal sets, and specific
   arcs), the script **errors out and produces no figures if any claim fails to reproduce**.
+
+---
+
+# Facts moved here from the paper (Section 4, 16 Dec 2026)
+
+Minimality of the counterexamples to Conjecture 1, all ILP-verified. Conjecture 1 holds for n = 3. At
+n = 4, m = 7 (respectively m = 9) is the smallest odd number of voters admitting a weak (respectively
+strong) counterexample, and two voter types never suffice, regardless of multiplicities. At m = 5, the
+n = 6 tournament of the paper is the unique order-6 refuting tournament, and none of its three candidate
+feedback arc sets achieves strict minimality with only 3 voter types.
