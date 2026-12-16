@@ -113,3 +113,70 @@ in converse pairs.
     2 minimum covers, sharing 24 classes; the others are chosen among U43 (converse U44), U44 (converse U43).
 254, (S) own obstacles: 35 classes (total multiplicity 1742): U01 U02 U03 U04 U07 U08 U09 U11 U12 U13 U14 U15 U18 U24 U25 U26 U28 U29 U30 U31 U32 U35 U36 U37 U38 U39 U40 U41 U42 U43 U45 U46 U47 U50 U51
 ```
+
+---
+
+# Facts moved here from the paper (Appendix D, 16 Dec 2026)
+
+The paper states each of these in one line; the detail is kept here. Formulation numbers refer to the
+paper's Appendix A.
+
+## The complete catalogue of minimal certificates
+
+Optimal duals of the inducibility LP are far from unique, so for each of the 1,054 non-3-inducible
+9-tournaments not containing G8 we enumerated all inclusion-minimal supports of optimal duals, by exact
+vertex enumeration of the optimal-dual face (A.8). There are 1,748 minimal supports, each carrying a
+unique optimal dual, with 23 to 28 arcs, in exactly 40 isomorphism classes with predictabilities from
+15/23 to 37/56; 36% of these tournaments carry more than one. A minimum set cover (A.4) of all 17,674
+non-3-inducible 9-tournaments by these 40 classes and G8 needs 26 of them, G8 included, and is unique up
+to three choices between converses. The 16,620 tournaments that contain G8 add 18 classes, all from the
+357 of them whose α* lies below 13/20; the smallest value, 64/99 (that of the 9-vertex tournament of
+Shepardson and Tovey 2009), is the minimum predictability at n = 9, attained by 12 tournaments.
+`n9_minimal_obstacles.tsv` lists all 59 classes.
+
+The eight predictability values of the 40 obstacles not containing G8 are also the predictabilities of
+the 1,054 tournaments; each is ρ_k = (2k − 3)/(3k − 4) for the k shown, and the last row says how many
+of the 1,054 tournaments have each value.
+
+| α* | 15/23 | 17/26 | 19/29 | 21/32 | 23/35 | 27/41 | 29/44 | 37/56 |
+|---|---|---|---|---|---|---|---|---|
+| k | 9 | 10 | 11 | 12 | 13 | 15 | 16 | 20 |
+| tournaments | 529 | 398 | 49 | 36 | 20 | 12 | 6 | 4 |
+
+## The unit-margin boundary
+
+The 254 tournaments at n = 9 that are 3-inducible but not with all margins exactly 1, the witnesses to
+I_{3,1} ⊊ I_{3,3}, are exactly those whose value drops below 2/3 when the inducibility LP requires every
+arc to be covered exactly α. The dual of this exact-coverage LP is free-signed; the minimal supports of
+its optimal duals (A.8) fall into 51 classes, and a minimum set cover of the 254 needs 25 of them (A.4).
+
+## The solver
+
+The triple-local characterization (Proposition D.1 of the paper) gives a solver that decides one n = 10
+tournament in about 20 µs. It reproduces the n ≤ 9 censuses, decides all D_10 tournaments without the
+hereditary pre-filter of the paper's Section 6 with the same result, and gives the classes at n = 11 to
+13 of the table below; OR-Tools CP-SAT, with another encoding, decides the 1,013 of Theorem 6.1 again.
+
+## Forced-arc reversal
+
+The lemma that reversing a forced arc creates at least three cyclic triangles, its proof, the dichotomy
+on at most 9 vertices and its failure at n = 10 are in [`forced_arc_reversal.md`](forced_arc_reversal.md).
+
+## The census table
+
+All collections come from McKay's digraph archive, with sizes D_8 = 6,880, D_9 = 191,536,
+D_10 = 9,733,056, R_11 = 1,223, R_12 = 19,434,757, S_11 = 279,968, S_12 = 1,492,288 and
+S_13 = 95,458,560 (D_n, R_n, S_n: all, regular or semi-regular, and self-converse tournaments on n
+vertices, up to isomorphism). McKay's locally transitive tournaments were not searched: all of them are
+3-inducible with unit margin (Theorem E.1 of the paper).
+
+| collection | total | unit margin | not unit margin | not 3-inducible |
+|---|---|---|---|---|
+| all, n = 8 | D_8 | 6,784 | 0 | 96 |
+| all, n = 9 | D_9 | 173,608 | 254 | 17,674 |
+| all, n = 10 | D_10 | 6,812,906 | 89,686 | 2,830,464 |
+| regular, n = 11 | R_11 | 48 | 0 | 1,175 |
+| self-converse, n = 11 | S_11 | 114,690 | 9,250 | 156,028 |
+| semi-regular, n = 12 | R_12 | 133,437 | 0 | 19,301,320 |
+| self-converse, n = 12 | S_12 | 549,607 | 38,815 | 903,866 |
+| self-converse, n = 13 | S_13 | 7,641,163 | 2,209,146 | 85,608,251 |

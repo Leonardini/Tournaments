@@ -111,3 +111,13 @@ Rscript make_conj2_cex_figs.R       # writes PDFs to the current directory; run 
   the two engines disagree on FAS, HS₃ or 3-inducibility of any entry, or if the counts
   differ from the paper's (1,223 regular, 48 of them 3-inducible, exactly one with HS₃ < FAS,
   and that one T\*).
+
+---
+
+# Facts moved here from the paper (Section 5, 16 Dec 2026)
+
+Exactly 12 tournaments on 11 vertices violate FAS = HS3, and all 12 are 3-inducible. A census of the
+strong ones finds them: a tournament that is not strong has FAS and HS3 equal to the sums over its
+strong components, which have at most 10 vertices, where the equality holds. Six of the violators are
+self-converse, the other six form three converse pairs, and only one, T*, is also regular. This
+directory lists all twelve with inducing profiles.

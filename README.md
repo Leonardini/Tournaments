@@ -12,6 +12,15 @@ paper, with their code, to its package
 independent reproduction of the Paley(43) proof (its `REPRODUCTION.md`, report and notebook); the
 reproduction's experiment branches (`orx/*`) remain in this repository.
 
+**Details the paper states in one line (16 Dec 2026).** To keep the paper at 30 pages, the census facts
+of its former Appendices C.3 and D.1, D.2, D.4, D.5 and the certificate table of C.1 live here: at the end
+of [`sec5_a3_boundary/README.md`](sec5_a3_boundary/README.md) (cA3's six orders, its arc reversals, the
+self-converse and n = 10 censuses), [`sec4_fas_hs3/README.md`](sec4_fas_hs3/README.md) (the twelve
+violators of FAS = HS3), [`appendices/obstacle_catalogue/README.md`](appendices/obstacle_catalogue/README.md)
+(the n = 9 catalogue, the unit-margin boundary, the solver, the census table) and
+[`appendices/obstacle_catalogue/forced_arc_reversal.md`](appendices/obstacle_catalogue/forced_arc_reversal.md)
+(the forced-arc lemma with its proof, the dichotomy and its failure at n = 10).
+
 ## Getting started
 
 ```sh

@@ -130,3 +130,63 @@ The obstacle catalogues at n = 9 (the 17,674 non-3-inducible tournaments, and th
 [`../appendices/obstacle_catalogue/`](../appendices/obstacle_catalogue/README.md), by exact enumeration
 of every optimal-dual face, with a standard-library check of every class
 (`verify_catalogue.py`) and the minimum covers.
+
+---
+
+# Facts moved here from the paper (Appendix C, 16 Dec 2026)
+
+The paper states each of these in one line; the detail is kept here.
+
+## The six orders of cA3's minimum 2/3-certificate
+
+cA3 is the circulant on Z_11 with connection set {1, 2, 3, 4, 6}; in McKay's catalogue it is
+`regulartournaments11` index 1068. Its minimum 2/3-certificate consists of the six orders below, each of
+weight 1/6, each listing Z_11 in arithmetic progression of the stated step (residue labels, earliest
+first). Every arc is backward in exactly 2 of them, as 2 · 55 = 110 = 2(16 + 19 + 20).
+
+| step | order | backward arcs |
+|---|---|---|
+| 1 | (10, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9) | 16 |
+| 1 | (4, 5, 6, 7, 8, 9, 10, 0, 1, 2, 3) | 16 |
+| 2 | (7, 9, 0, 2, 4, 6, 8, 10, 1, 3, 5) | 19 |
+| 2 | (8, 10, 1, 3, 5, 7, 9, 0, 2, 4, 6) | 19 |
+| 3 | (2, 5, 8, 0, 3, 6, 9, 1, 4, 7, 10) | 20 |
+| 3 | (3, 6, 9, 1, 4, 7, 10, 2, 5, 8, 0) | 20 |
+
+## Reversing one arc of cA3
+
+Deleting the vertex 0 from the progressions of steps 1, 2 and 3 that start at 2, 8 and 6 gives the three
+voters (2,3,4,5,6,7,8,9,10,1), (8,10,1,3,5,7,9,2,4,6) and (6,9,1,4,7,10,2,5,8,3), which induce cA3 − 0 with
+every margin 1. For s = 1 and s = 3, putting 0 first in the voter of step s and back at its place in the
+other two progressions gives three voters that induce cA3 with the arc 0 → s reversed; as cA3 is
+circulant, reversing any arc of step 1 or 3 thus leaves a 3-inducible tournament. Reversing an arc of
+step 2, 4 or 6 does not: the result is not 3-inducible, and only for step 2 does it keep α* = 2/3.
+
+## The self-converse census at n = 11
+
+Among all S_11 = 279,968 self-converse 11-vertex tournaments, exactly 1,548 are counterexamples to A(3)
+(α* = 2/3 and not 3-inducible); 1,388 are vertex-critical, and the counterexample counts among
+vertex-deletions are distributed {1: 32, 2: 120, 3: 7, 4: 1} among the rest. All but one are inducible
+by 6 voters at the 2/3 threshold; the unique exception is cA6. Thirteen representative counterexamples
+with certificates are in this directory.
+
+cA6 has an integer-infeasible m = 6 at threshold 2/3; its minimum at the 2/3 threshold is 9 voters, of
+8 types, one used twice (a 6- or 7-type certificate is likewise infeasible). Because cA6 is not 6-voter
+2/3-inducible, the strike-a-voter shortcut does not apply to it (unlike cA3 and every other
+counterexample in the census, whose majority-of-5 profiles come free from their 6-order certificates),
+but cA6 is 5-inducible as well: `cA6_profiles.txt` gives a 9-voter profile and a majority-of-5 inducing
+profile, and `verify_cA6_profiles.py` checks both.
+
+## The regular census at n = 11
+
+The exhaustive sweep of all R_11 = 1,223 regular tournaments finds exactly 49 with α* = 2/3, of which
+48 are 3-inducible and exactly one, cA3, is not.
+
+## The census at n = 10
+
+The hereditary pre-filter discards the 2,804,603 ten-vertex tournaments that contain one of the 17,674
+non-3-inducible nine-vertex tournaments. The inducibility ILP decides the remaining 6,928,453:
+6,902,592 are 3-inducible and 25,861 are vertex-critical and not 3-inducible, and exactly 1,013 of these
+have α* = 2/3, computed in exact rational arithmetic. Of the 1,013, 1,009 are rigid, none is regular, and
+they have 90 distinct out-degree sequences. A rigid self-converse witness from McKay's catalogue and its
+6-voter profile are in this directory.
